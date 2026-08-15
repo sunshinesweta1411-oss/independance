@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15 August Birthday Mission 🇮🇳🎂</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    background:
+        linear-gradient(135deg,#ff9933 0%,#fff 48%,#138808 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow-x:hidden;
+    color:#222;
+}
+
+.container{
+    width:92%;
+    max-width:650px;
+    margin:30px auto;
+    background:rgba(255,255,255,.94);
+    border-radius:30px;
+    padding:30px 22px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+
+.flag{
+    font-size:55px;
+    animation:wave 2s infinite;
+}
+
+@keyframes wave{
+    0%,100%{transform:rotate(-5deg)}
+    50%{transform:rotate(5deg)}
+}
+
+h1{
+    font-size:34px;
+    color:#ff6b00;
+    margin:10px 0;
+}
+
+.subtitle{
+    font-size:17px;
+    color:#555;
+    line-height:1.5;
+    margin-bottom:20px;
+}
+
+.nameBox{
+    padding:12px 20px;
+    width:90%;
+    max-width:350px;
+    border:2px solid #ff9933;
+    border-radius:30px;
+    font-size:16px;
+    text-align:center;
+    outline:none;
+}
+
+button{
+    border:0;
+    padding:13px 20px;
+    border-radius:25px;
+    margin:7px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(45deg,#ff6b00,#ff9933);
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    transition:.2s;
+}
+
+button:hover{
+    transform:translateY(-3px) scale(1.04);
+}
+
+.card{
+    margin-top:20px;
+    background:#fff8e8;
+    border-radius:22px;
+    padding:22px;
+    display:none;
+    animation:appear .5s ease;
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:scale(.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:#ddd;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.progressBar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#ff9933,#138808);
+    transition:.5s;
+}
+
+.gift{
+    font-size:100px;
+    cursor:pointer;
+    transition:.3s;
+    display:inline-block;
+}
+
+.gift:hover{
+    transform:scale(1.15) rotate(5deg);
+}
+
+.question{
+    font-size:22px;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.option{
+    background:white;
+    color:#333;
+    border:2px solid #ddd;
+    width:90%;
+}
+
+.option:hover{
+    border-color:#ff9933;
+}
+
+.result{
+    font-size:19px;
+    font-weight:bold;
+    margin-top:15px;
+    min-height:30px;
+}
+
+.cake{
+    font-size:110px;
+    cursor:pointer;
+    display:inline-block;
+    transition:.2s;
+}
+
+.cake:hover{
+    transform:scale(1.1);
+}
+
+.candle{
+    font-size:50px;
+    cursor:pointer;
+    margin-bottom:5px;
+}
+
+.final{
+    background:linear-gradient(135deg,#fff3cd,#ffffff);
+    border:3px dashed #ff9933;
+}
+
+.final h2{
+    color:#138808;
+    margin-bottom:15px;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.shake{
+    animation:shake .4s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0)}
+    25%{transform:translateX(-8px)}
+    50%{transform:translateX(8px)}
+    75%{transform:translateX(-8px)}
+    100%{transform:translateX(0)}
+}
+
+.confetti{
+    position:fixed;
+    top:-30px;
+    z-index:999;
+    animation:fall linear forwards;
+    pointer-events:none;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+
+.footer{
+    margin-top:25px;
+    font-size:13px;
+    color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="flag">🇮🇳</div>
+
+    <h1>🎂 BIRTHDAY MISSION 🎂</h1>
+
+    <p class="subtitle">
+        Born on <b>15 August?</b><br>
+        Then your birthday isn't normal...
+        <br><b>It's a NATIONAL EVENT! 😂🇮🇳</b>
+    </p>
+
+    <input
+        id="name"
+        class="nameBox"
+        placeholder="Enter birthday person's name"
+    >
+
+    <br>
+
+    <button onclick="startGame()">
+        🚀 START THE MISSION
+    </button>
+
+    <!-- STEP 1 -->
+
+    <div id="step1" class="card">
+
+        <h2>🔐 STEP 1 — SECRET QUESTION</h2>
+
+        <p class="question">
+            Why is 15 August the BEST birthday?
+        </p>
+
+        <button class="option" onclick="answer(1)">
+            A) Free holiday 😎
+        </button>
+
+        <button class="option" onclick="answer(2)">
+            B) Double celebration 🎉
+        </button>
+
+        <button class="option" onclick="answer(3)">
+            C) Both A & B 😂
+        </button>
+
+        <div id="answerResult" class="result"></div>
+
+    </div>
+
+    <!-- STEP 2 -->
+
+    <div id="step2" class="card">
+
+        <h2>🎁 STEP 2 — MYSTERY GIFT</h2>
+
+        <p>
+            Something is hiding inside...
+            <br>
+            <b>Tap the gift to open it!</b>
+        </p>
+
+        <br>
+
+        <div
+            id="gift"
+            class="gift"
+            onclick="openGift()">
+            🎁
+        </div>
+
+        <div id="giftResult" class="result"></div>
+
+    </div>
+
+    <!-- STEP 3 -->
+
+    <div id="step3" class="card">
+
+        <h2>🧠 STEP 3 — BIRTHDAY IQ TEST</h2>
+
+        <p class="question">
+            You have birthday cake.
+            Your friend says "I'll just take one small piece."
+            What happens?
+        </p>
+
+        <button class="option" onclick="iqAnswer(1)">
+            A) They take half the cake 😂
+        </button>
+
+        <button class="option" onclick="iqAnswer(2)">
+            B) They take one tiny piece
+        </button>
+
+        <button class="option" onclick="iqAnswer(3)">
+            C) Cake disappears mysteriously
+        </button>
+
+        <div id="iqResult" class="result"></div>
+
+    </div>
+
+    <!-- STEP 4 -->
+
+    <div id="step4" class="card">
+
+        <h2>🎂 STEP 4 — MAKE A WISH</h2>
+
+        <p>
+            Your final challenge!
+            <br>
+            <b>Click the candle to blow it out.</b>
+        </p>
+
+        <div
+            id="candle"
+            class="candle"
+            onclick="blowCandle()">
+            🕯️
+        </div>
+
+        <div class="cake">🎂</div>
+
+        <div id="wishResult" class="result"></div>
+
+    </div>
+
+    <!-- FINAL -->
+
+    <div id="final" class="card final">
+
+        <h2>🎉 MISSION COMPLETE! 🎉</h2>
+
+        <p id="finalText"></p>
+
+        <br>
+
+        <h3>
+            🇮🇳 + 🎂 = 😎
+        </h3>
+
+        <br>
+
+        <p>
+            You didn't just get a birthday...
+            <br><br>
+
+            You got:
+            <br>
+            🎁 A birthday
+            <br>
+            🇮🇳 A national celebration
+            <br>
+            😎 A holiday
+            <br>
+            😂 And an excuse to eat extra cake
+        </p>
+
+        <br>
+
+        <h2>
+            HAPPY BIRTHDAY! 🥳🎂
+        </h2>
+
+        <p>
+            May your life have more happiness
+            than there are WhatsApp birthday messages. 😂
+        </p>
+
+        <br>
+
+        <button onclick="party()">
+            🎉 PARTY AGAIN
+        </button>
+
+    </div>
+
+    <div class="footer">
+        Made for the legendary people born on 15 August 🇮🇳❤️
+    </div>
+
+</div>
+
+<script>
+
+let currentStep = 0;
+
+function startGame(){
+
+    let name = document.getElementById("name").value.trim();
+
+    if(name === ""){
+        name = "Birthday Superstar";
+        document.getElementById("name").value = name;
+    }
+
+    document.getElementById("step1").style.display = "block";
+
+    scrollToCard("step1");
+
+    confetti();
+}
+
+function answer(choice){
+
+    let result = document.getElementById("answerResult");
+
+    if(choice === 3){
+
+        result.innerHTML =
+        "✅ CORRECT! 😂 Double celebration unlocked!";
+
+        setTimeout(function(){
+
+            document.getElementById("step2").style.display = "block";
+
+            scrollToCard("step2");
+
+        },800);
+
+        confetti();
+
+    }else{
+
+        result.innerHTML =
+        "❌ Wrong! Think harder... It's BOTH! 😂";
+
+        document.getElementById("step1").classList.add("shake");
+
+        setTimeout(function(){
+            document.getElementById("step1").classList.remove("shake");
+        },400);
+    }
+}
+
+function openGift(){
+
+    let gift = document.getElementById("gift");
+
+    gift.innerHTML = "🎉";
+
+    document.getElementById("giftResult").innerHTML =
+    "YOU WON... absolutely nothing! 😂<br><br>" +
+    "Just kidding. You won unlimited birthday wishes! ❤️";
+
+    confetti();
+
+    setTimeout(function(){
+
+        document.getElementById("step3").style.display = "block";
+
+        scrollToCard("step3");
+
+    },1200);
+}
+
+function iqAnswer(choice){
+
+    let result = document.getElementById("iqResult");
+
+    if(choice === 1 || choice === 3){
+
+        result.innerHTML =
+        "😂 CORRECT! Everyone knows 'small piece' is a dangerous sentence.";
+
+        setTimeout(function(){
+
+            document.getElementById("step4").style.display = "block";
+
+            scrollToCard("step4");
+
+        },1000);
+
+        confetti();
+
+    }else{
+
+        result.innerHTML =
+        "❌ Nice try... but we both know that isn't happening. 😂";
+    }
+}
+
+function blowCandle(){
+
+    document.getElementById("candle").innerHTML = "💨";
+
+    document.getElementById("wishResult").innerHTML =
+    "✨ WISH ACCEPTED! ✨<br><br>" +
+    "Your birthday wish has been sent to the universe. 🚀";
+
+    confetti();
+
+    setTimeout(function(){
+
+        document.getElementById("final").style.display = "block";
+
+        let name =
+        document.getElementById("name").value ||
+        "Birthday Superstar";
+
+        document.getElementById("finalText").innerHTML =
+        "🚨 BREAKING NEWS 🚨<br><br>" +
+        "<b>" + name + "</b> has officially completed the " +
+        "15 August Birthday Mission! 🎂🇮🇳<br><br>" +
+        "The nation is celebrating Independence Day..." +
+        "<br>but today, we're celebrating YOU! 😎";
+
+        scrollToCard("final");
+
+        confetti();
+
+    },1200);
+}
+
+function scrollToCard(id){
+
+    setTimeout(function(){
+
+        document.getElementById(id).scrollIntoView({
+            behavior:"smooth",
+            block:"center"
+        });
+
+    },100);
+}
+
+function confetti(){
+
+    const emojis = [
+        "🎉",
+        "🎊",
+        "🇮🇳",
+        "🎂",
+        "🥳",
+        "❤️",
+        "⭐",
+        "✨"
+    ];
+
+    for(let i=0;i<45;i++){
+
+        let item = document.createElement("div");
+
+        item.className = "confetti";
+
+        item.innerHTML =
+        emojis[Math.floor(Math.random()*emojis.length)];
+
+        item.style.left =
+        Math.random()*100 + "vw";
+
+        item.style.fontSize =
+        (15 + Math.random()*20) + "px";
+
+        item.style.animationDuration =
+        (2 + Math.random()*3) + "s";
+
+        document.body.appendChild(item);
+
+        setTimeout(function(){
+            item.remove();
+        },5000);
+    }
+}
+
+function party(){
+
+    confetti();
+
+    document.body.classList.add("shake");
+
+    setTimeout(function(){
+        document.body.classList.remove("shake");
+    },500);
+
+}
+
+</script>
+
+</body>
+</html>
